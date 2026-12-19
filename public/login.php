@@ -1,4 +1,8 @@
 <?php
+// Credenciais publicas de exemplo: somente no ambiente de demonstracao.
+$bacuriDemo = getenv('BACURI_DEMO') === '1';
+$demoEmail = $bacuriDemo ? 'admin@celularia.test' : '';
+$demoPass = $bacuriDemo ? '123456' : '';
 require_once __DIR__ . '/../app/layout.php';
 if (is_logged()) redirect('dashboard.php');
 
@@ -22,14 +26,21 @@ render_header('Login');
             <?= csrf_field() ?>
             <div class="mb-3">
                 <label class="form-label">E-mail</label>
-                <input class="form-control" type="email" name="email" required autofocus>
+                <input class="form-control" type="email" name="email" required autofocus value="<?= htmlspecialchars($demoEmail, ENT_QUOTES, 'UTF-8') ?>">
             </div>
             <div class="mb-3">
                 <label class="form-label">Senha</label>
-                <input class="form-control" type="password" name="senha" required>
+                <input class="form-control" type="password" name="senha" required value="<?= htmlspecialchars($demoPass, ENT_QUOTES, 'UTF-8') ?>">
             </div>
             <button class="btn btn-primary w-100" type="submit">Entrar</button>
-        </form>
+                <?php if ($bacuriDemo): ?>
+            <div style="margin-top:16px;font-size:.85rem;line-height:1.5" role="note">
+                <strong>Acesso de demonstração</strong><br>
+                E-mail: <code><?= htmlspecialchars($demoEmail, ENT_QUOTES, 'UTF-8') ?></code><br>
+                Senha: <code><?= htmlspecialchars($demoPass, ENT_QUOTES, 'UTF-8') ?></code><br>Outros perfis de exemplo (se cadastrados): tecnico@celularia.test e caixa@celularia.test / 123456
+            </div>
+        <?php endif; ?>
+    </form>
     </div>
 </div>
 <?php render_footer(); ?>
