@@ -27,6 +27,8 @@ Sistema completo em **PHP + MySQL + JavaScript** para lojas de venda e conserto 
 
 ## Instalação no ambiente de teste
 
+[Guia detalhado de instalação e homologação](docs/INSTALACAO.md) (banco vazio, configuração local, administrador fictício e checklist).
+
 1. Prepare um ambiente PHP e MySQL/MariaDB compatível com os requisitos do projeto.
 2. Crie um banco vazio exclusivamente para teste e revise [database/schema.sql](database/schema.sql) antes de importá-lo. O arquivo contém estrutura selecionada; ajustes e dados iniciais podem ser necessários.
 3. Copie `config/config.example.php` para `config/config.php` e configure as credenciais localmente. Não comite o arquivo de configuração real.
@@ -52,7 +54,7 @@ celularia_express/
 
 ## Configuração recomendada
 
-Em hospedagem compartilhada, aponte o domínio/subdomínio para a pasta `public/` quando possível. Se não puder, acesse diretamente por `/public/login.php`.
+Em hospedagem compartilhada, aponte o domínio/subdomínio para a pasta `public/` quando possível. Se a hospedagem não permitir apontar o domínio para `public/`, solicite a configuração ao provedor; não exponha a raiz privada.
 
 ## Próximas evoluções sugeridas
 
@@ -69,3 +71,5 @@ Em hospedagem compartilhada, aponte o domínio/subdomínio para a pasta `public/
 ## Validação automatizada
 
 O GitHub Actions verifica a sintaxe dos arquivos PHP versionados com PHP 8.4. Essa checagem não executa a aplicação, não acessa banco de dados e não realiza deploy. A instalação e os fluxos de negócio precisam de homologação separada.
+
+O [workflow de schema MariaDB](https://github.com/domgaga79/celularia/actions/workflows/schema-check.yml) verifica a importação das 19 tabelas em banco descartável, sem dados reais, além da ausência de contas iniciais. Consulte o status da execução antes de considerar a estrutura validada.

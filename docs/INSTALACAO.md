@@ -1,56 +1,89 @@
-# Instalação do Celularia Express
+# Instalação e homologação — Celularia Express
 
-## 1. Banco de dados
+> Importação parcial, sem dados de produção. Este guia foi elaborado a partir dos arquivos presentes no repositório e descreve um ambiente novo e isolado. Não é um procedimento de atualização de uma instalação existente.
 
-Crie um banco, por exemplo:
+## 1. Requisitos e estrutura
+
+- PHP 8.4 (versão usada no CI de sintaxe), PDO e pdo_mysql; valide as extensões necessárias aos módulos.
+- MariaDB (10.11 usado na verificação automatizada) ou MySQL compatível, Apache com HTTPS para homologação remota.
+- Git e acesso a um banco vazio dedicado, com usuário limitado a esse banco.
+
+| Componente | Caminho |
+|---|---|
+| Configuração de exemplo | [config/config.example.php](../config/config.example.php) |
+| Conexão | [app/db.php](../app/db.php) |
+| Estrutura SQL | [database/schema.sql](../database/schema.sql) |
+| Login | [public/login.php](../public/login.php) |
+| Diretório web | public/ |
+
+## 2. Preparar cópia e banco descartáveis
+
+```bash
+git clone https://github.com/domgaga79/celularia.git
+cd celularia
+php -v
+php -m | grep -Ei 'PDO|pdo_mysql'
+```
+
+Crie um banco **vazio** no painel MySQL/cPanel ou em uma instância local dedicada a testes; crie um usuário com acesso somente a ele. Revise o schema publicado (19 tabelas). Importe, em terminal, substituindo USUARIO_TESTE e BANCO_TESTE:
+
+```bash
+mysql -u USUARIO_TESTE -p BANCO_TESTE < database/schema.sql
+```
+
+Alternativamente selecione o banco correto no phpMyAdmin e importe o mesmo arquivo. Não importe sobre tabelas existentes. O schema contém estrutura selecionada; não traz registros iniciais.
+
+## 3. Configurar sem versionar credenciais
+
+Na raiz do clone, somente se o destino não existir:
+
+```bash
+umask 077
+cp -n config/config.example.php config/config.php
+chmod 600 config/config.php
+git check-ignore config/config.php
+```
+
+Edite o arquivo local e preencha DB_HOST, DB_NAME, DB_USER e DB_PASS; ajuste APP_URL para o endereço de homologação.  Não publique senhas, dumps ou configurações reais.
+
+## 4. Preparar administrador fictício
+
+O schema não contém conta padrão. Em banco novo de homologação, procure primeiro um procedimento administrativo seguro próprio. Se não estiver disponível, o exemplo abaixo é compatível com as colunas declaradas para o administrador inicial. Confirme a estrutura antes de executá-lo.
+
+Gere um hash com PHP, digitando uma senha forte exclusiva sem eco no terminal Bash:
+
+```bash
+read -rs -p 'Senha de homologacao: ' SENHA; printf '\n'
+printf '%s' "$SENHA" | php -r 'echo password_hash(stream_get_contents(STDIN), PASSWORD_DEFAULT), PHP_EOL;'
+unset SENHA
+```
+
+No cliente SQL conectado **ao banco descartável**, substitua SUBSTITUA_PELO_HASH pelo hash gerado localmente (nunca a senha em texto puro). Troque o e-mail fictício se necessário, sem usar conta de produção.
 
 ```sql
-CREATE DATABASE bacuridi_celularia DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+INSERT INTO usuarios (nome, email, senha_hash, nivel, ativo)
+VALUES ('Administrador de teste', 'admin@example.invalid', 'SUBSTITUA_PELO_HASH', 'admin', 1);
 ```
 
-Depois importe `database.sql`.
+Não execute novamente se a conta já existir. Outras tabelas de configuração e cadastros iniciais podem exigir preparação adicional na interface; este exemplo não é um instalador completo.
 
-## 2. Configuração
+## 5. Raiz web e acesso
 
-Edite:
+Configure o document root do subdomínio de homologação para `public/`, mantendo o clone inteiro fora da web. Não aponte para o diretório pai.
 
-```text
-config/config.php
-```
+Para uma inspeção local simples (somente na máquina de teste), execute `php -S 127.0.0.1:8080 -t public` e abra http://127.0.0.1:8080/login.php. O servidor embutido não interpreta .htaccess; rotas, HTTPS e cookies precisam ser homologados separadamente no Apache.
 
-Ajuste:
+## 6. Checklist funcional de homologação
 
-```php
-define('DB_HOST', 'localhost');
-define('DB_NAME', 'bacuridi_celularia');
-define('DB_USER', 'usuario');
-define('DB_PASS', 'senha');
-```
+- [ ] Acesso inicial, login incorreto, logout e restrições por perfil.
+- [ ] Produto/serial fictício, compra e estoque.
+- [ ] Venda e abertura/fechamento de caixa.
+- [ ] OS, diagnóstico, peças, pagamento, entrega e garantia.
+- [ ] Dados fictícios, erros de banco, responsividade e recuperação de backup.
+- [ ] URLs privadas, configuração, SQL e logs inacessíveis pela web.
 
-Se o sistema estiver em subpasta e os links ficarem incorretos, configure:
+Teste o link público de acompanhamento com dados fictícios e tokens não previsíveis.
 
-```php
-define('APP_URL', 'https://seudominio.com/celularia/public');
-```
+## 7. Validação contínua
 
-## 3. Acesso
-
-Abra no navegador:
-
-```text
-https://seudominio.com/celularia/public/login.php
-```
-
-Usuário inicial:
-
-```text
-admin@celularia.test
-123456
-```
-
-## 4. Segurança após instalar
-
-- Troque a senha do administrador.
-- Remova ou altere usuários de teste.
-- Ajuste o nome da empresa em Configurações.
-- Evite deixar `config/config.php` exposto fora da estrutura do sistema.
+O [lint PHP](https://github.com/domgaga79/celularia/actions/workflows/php-lint.yml) verifica a sintaxe. O [workflow de schema](https://github.com/domgaga79/celularia/actions/workflows/schema-check.yml) carrega o SQL em MariaDB descartável e verifica a lista de tabelas e ausência de usuários iniciais. Ambos não acessam produção. A execução de fluxos de negócio acima continua sendo uma etapa separada; nenhum deploy foi feito para elaborar este manual.
