@@ -84,14 +84,22 @@ O workflow de autenticação permite gerar novas capturas pela opção **Run wor
 
 ## Telas do sistema
 
-Capturas reais do sistema em homologação, com banco descartável e sem dados de clientes. A tela de acesso abaixo mostra o modo normal (sem preenchimento automático).
+Capturas reais geradas em homologação isolada, com registros inteiramente fictícios. O login de demonstração é preenchido automaticamente somente quando o modo de teste está habilitado.
 
 ### Painel principal
 
-![Painel — celularia](docs/screenshots/dashboard.jpg)
+![Painel principal — celularia](docs/screenshots/dashboard.jpg)
 
-### Tela de login
+### Cadastro e gestão de clientes
 
-![Login — celularia](docs/screenshots/login.jpg)
+![Cadastro e gestão de clientes — celularia](docs/screenshots/clientes.jpg)
 
-[Execução que gerou as imagens](https://github.com/domgaga79/celularia/actions/runs/50482358503).
+### Produtos e estoque
+
+![Produtos e estoque — celularia](docs/screenshots/produtos.jpg)
+
+### Acesso de demonstração
+
+![Acesso de demonstração — celularia](docs/screenshots/login.jpg)
+
+[Execução que gerou as capturas](https://github.com/domgaga79/celularia/actions/runs/50483241163).
