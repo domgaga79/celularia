@@ -1,5 +1,9 @@
 # Celularia Express
 
+**Site do projeto:** [celularia.bacuridigital.com](https://celularia.bacuridigital.com) · [Catálogo Bacuri Digital](https://github.com/domgaga79/bacuri-sistemas)
+
+> **Escopo deste repositório:** importação inicial parcial do código-fonte. A estrutura SQL foi extraída sem dados de produção; credenciais, dados pessoais e dependências adicionais não acompanham a publicação. A instalação completa ainda precisa ser validada.
+
 Sistema completo em **PHP + MySQL + JavaScript** para lojas de venda e conserto de celulares.
 
 ## Recursos incluídos
@@ -19,22 +23,17 @@ Sistema completo em **PHP + MySQL + JavaScript** para lojas de venda e conserto 
 - Layout responsivo/mobile-first
 - Sem Composer, sem Node e sem dependências obrigatórias no servidor
 
-## Instalação rápida
+## Instalação no ambiente de teste
 
-1. Crie o banco MySQL/MariaDB.
-2. Importe o arquivo `database.sql` pelo phpMyAdmin ou terminal.
-3. Ajuste as credenciais em `config/config.php`.
-4. Envie a pasta para o servidor.
-5. Acesse `public/login.php`.
+1. Prepare um ambiente PHP e MySQL/MariaDB compatível com os requisitos do projeto.
+2. Crie um banco vazio exclusivamente para teste e revise [database/schema.sql](database/schema.sql) antes de importá-lo. O arquivo contém estrutura selecionada; ajustes e dados iniciais podem ser necessários.
+3. Copie `config/config.example.php` para `config/config.php` e configure as credenciais localmente. Não comite o arquivo de configuração real.
+4. Configure a raiz pública conforme a estrutura da aplicação e valide autenticação, permissões e os módulos antes de qualquer implantação.
+5. Crie os usuários iniciais por um procedimento administrativo seguro; não reutilize credenciais de demonstração.
 
 ## Acesso inicial
 
-- Admin: `admin@celularia.test`
-- Técnico: `tecnico@celularia.test`
-- Caixa: `caixa@celularia.test`
-- Senha de todos: `123456`
-
-Troque essas senhas após instalar.
+A importação não inclui contas pré-configuradas nem dados iniciais de produção. Crie usuários autorizados no ambiente de teste e defina senhas próprias.
 
 ## Estrutura
 
@@ -46,7 +45,7 @@ celularia_express/
 │   ├── api/             # endpoints JSON
 │   └── assets/          # CSS, JS e favicon
 ├── docs/                # documentação complementar
-└── database.sql         # estrutura e dados iniciais
+└── database/schema.sql         # estrutura SQL selecionada
 ```
 
 ## Configuração recomendada
