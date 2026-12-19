@@ -1,5 +1,7 @@
 # Celularia Express
 
+[![PHP 8.4 — sintaxe](https://github.com/domgaga79/celularia/actions/workflows/php-lint.yml/badge.svg)](https://github.com/domgaga79/celularia/actions/workflows/php-lint.yml)
+
 **Site do projeto:** [celularia.bacuridigital.com](https://celularia.bacuridigital.com) · [Catálogo Bacuri Digital](https://github.com/domgaga79/bacuri-sistemas)
 
 > **Escopo deste repositório:** importação inicial parcial do código-fonte. A estrutura SQL foi extraída sem dados de produção; credenciais, dados pessoais e dependências adicionais não acompanham a publicação. A instalação completa ainda precisa ser validada.
@@ -63,3 +65,7 @@ Em hospedagem compartilhada, aponte o domínio/subdomínio para a pasta `public/
 - Planos FREE/PRO
 - Backup automático
 - Integração WhatsApp API
+
+## Validação automatizada
+
+O GitHub Actions verifica a sintaxe dos arquivos PHP versionados com PHP 8.4. Essa checagem não executa a aplicação, não acessa banco de dados e não realiza deploy. A instalação e os fluxos de negócio precisam de homologação separada.
