@@ -73,3 +73,5 @@ Em hospedagem compartilhada, aponte o domínio/subdomínio para a pasta `public/
 O GitHub Actions verifica a sintaxe dos arquivos PHP versionados com PHP 8.4. Essa checagem não executa a aplicação, não acessa banco de dados e não realiza deploy. A instalação e os fluxos de negócio precisam de homologação separada.
 
 O [workflow de schema MariaDB](https://github.com/domgaga79/celularia/actions/workflows/schema-check.yml) verifica a importação das 19 tabelas em banco descartável, sem dados reais, além da ausência de contas iniciais. Consulte o status da execução antes de considerar a estrutura validada.
+
+O [workflow de autenticação HTTP](https://github.com/domgaga79/celularia/actions/workflows/auth-check.yml) verifica login, CSRF, usuário inativo, renovação de sessão, painel e logout em PHP e MariaDB descartáveis. Não realiza deploy nem substitui a homologação dos módulos.

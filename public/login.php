@@ -22,20 +22,14 @@ render_header('Login');
             <?= csrf_field() ?>
             <div class="mb-3">
                 <label class="form-label">E-mail</label>
-                <input class="form-control" type="email" name="email" value="admin@celularia.test" required autofocus>
+                <input class="form-control" type="email" name="email" required autofocus>
             </div>
             <div class="mb-3">
                 <label class="form-label">Senha</label>
-                <input class="form-control" type="password" name="senha" value="123456" required>
+                <input class="form-control" type="password" name="senha" required>
             </div>
             <button class="btn btn-primary w-100" type="submit">Entrar</button>
         </form>
-        <div class="alert alert-info mt-4 mb-0 text-start small">
-            <strong>Acesso inicial:</strong><br>
-            admin@celularia.test / 123456<br>
-            tecnico@celularia.test / 123456<br>
-            caixa@celularia.test / 123456
-        </div>
     </div>
 </div>
 <?php render_footer(); ?>
