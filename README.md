@@ -98,8 +98,18 @@ Capturas reais geradas em homologação isolada, com registros inteiramente fict
 
 ![Produtos e estoque — celularia](docs/screenshots/produtos.jpg)
 
+### Ordens de serviço
+
+![Ordens de serviço — celularia](docs/screenshots/ordens_servico.jpg)
+
+### Relatórios gerenciais
+
+![Relatórios gerenciais — celularia](docs/screenshots/relatorios.jpg)
+
 ### Acesso de demonstração
 
 ![Acesso de demonstração — celularia](docs/screenshots/login.jpg)
 
 [Execução que gerou as capturas](https://github.com/domgaga79/celularia/actions/runs/50483241163).
+
+[Execução das telas operacionais](https://github.com/domgaga79/celularia/actions/runs/50483924268).
